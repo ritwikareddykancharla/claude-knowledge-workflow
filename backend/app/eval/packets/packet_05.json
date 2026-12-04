@@ -1,0 +1,52 @@
+{
+  "packet_id": "pkt-05-gdpr-data-retention",
+  "title": "GDPR EU Customer Data Processing & Retention Packet",
+  "domain": "data_privacy",
+  "description": "Multi-document enterprise audit packet for Customer Identity Graph (EuroVault Analytics GmbH) combining SOP-05, MSA-05, and RBK-05.",
+  "documents": [
+    {
+      "doc_id": "SOP-05",
+      "title": "GDPR EU Customer Data Processing & Retention Packet - Internal SOP",
+      "doc_type": "sop",
+      "version": "3.2",
+      "content": "STANDARD OPERATING PROCEDURE SOP-05: GDPR EU Customer Data Processing & Retention Packet\nSystem Scope: Customer Identity Graph | Policy Owner: Information Security & Compliance\n\nSection 1. Security Incident Notification.\nIn the event of any confirmed or suspected security incident affecting Customer Identity Graph, SecOps and all third-party processors must notify the CISO and affected business stakeholders within 12 hours of initial detection.\n\nSection 2. Disaster Recovery and Resilience.\nEngineering and SRE teams shall maintain tested failover automation ensuring a maximum Recovery Time Objective (RTO) of 4 hours for production restoration. Automated encrypted backups must execute every 24 hours across isolated availability zones.\n\nSection 3. Audit Log Retention and Vulnerability Management.\nAll immutable audit logs and security telemetry for Customer Identity Graph must be retained for at least 2 years to satisfy external regulatory audits. Critical vulnerabilities (CVSS >= 9.0) must be remediated and patched within 72 hours of vendor advisory publication.\n\nSection 4. Cryptographic Key Lifecycle.\nInfrastructure Engineering shall rotate all customer-managed KMS encryption keys every 90 days with zero-downtime re-encryption verification.\n"
+    },
+    {
+      "doc_id": "MSA-05",
+      "title": "EuroVault Analytics GmbH Master Services Agreement & DPA",
+      "doc_type": "msa",
+      "version": "2.4",
+      "content": "MASTER SERVICES AGREEMENT & DATA PROCESSING ADDENDUM MSA-05\nService Provider: EuroVault Analytics GmbH | Covered Platform: Customer Identity Graph\n\nClause 4.1 Service Availability Commitment.\nEuroVault Analytics GmbH guarantees a monthly service availability SLA of 99.9% measured over each calendar month, excluding scheduled maintenance windows.\n\nClause 6.2 Security Breach Notification.\nVendor will notify Customer of a confirmed data breach impacting Customer Data within 72 hours after Vendor completes internal forensic triage.\n\nClause 7.4 Audit Log Storage and Subprocessors.\nVendor will retain operational and security audit logs in hosted storage for 90 days before rolling archival purge. Vendor commits to providing at least 30 days advance written notice prior to onboarding any new subprocessor.\n\nClause 8.1 Security Patching Obligations.\nVendor commits to remediating critical vulnerability CVEs in hosted platform components within 72 hours following commercial patch availability.\n"
+    },
+    {
+      "doc_id": "RBK-05",
+      "title": "Customer Identity Graph Operational Runbook",
+      "doc_type": "runbook",
+      "version": "1.9",
+      "content": "OPERATIONAL RUNBOOK RBK-05: Customer Identity Graph Production SRE Procedures\nMaintainer: SRE / Platform Operations | Vendor Dependency: EuroVault Analytics GmbH\n\nProcedure 1. On-Call Escalation and Availability Alerting.\nWhen PagerDuty triggers a Sev-1 production alert on Customer Identity Graph, the primary on-call SRE must acknowledge and escalate the incident within 30 minutes. Synthetic probe alerts page executive leadership only if monthly availability drops below 99.9% over a rolling 30-day window.\n\nProcedure 2. Regional Failover Execution.\nDuring full regional outage, Platform Operations executes cold-standby Terraform rebuilds and DNS cutover targeting a realistic service restoration RTO of 4 hours under manual verification gates.\n\nProcedure 3. Encryption Key Rotation Maintenance.\nScheduled annual automation rotates production KMS encryption keys every 365 days during the Sunday maintenance window with automated rollback validation.\n"
+    }
+  ],
+  "seeded_contradictions": [
+    {
+      "topic_key": "incident_notification",
+      "doc_a": "SOP-05",
+      "value_a": "12 hours",
+      "doc_b": "MSA-05",
+      "value_b": "72 hours"
+    },
+    {
+      "topic_key": "data_retention",
+      "doc_a": "SOP-05",
+      "value_a": "2 years",
+      "doc_b": "MSA-05",
+      "value_b": "90 days"
+    },
+    {
+      "topic_key": "encryption_rotation",
+      "doc_a": "SOP-05",
+      "value_a": "90 days",
+      "doc_b": "RBK-05",
+      "value_b": "365 days"
+    }
+  ]
+}

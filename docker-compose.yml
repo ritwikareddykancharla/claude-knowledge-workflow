@@ -1,0 +1,51 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ckw_user
+      POSTGRES_PASSWORD: ckw_dev_password
+      POSTGRES_DB: claude_knowledge_workflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ckw_user -d claude_knowledge_workflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: postgresql+psycopg://ckw_user:ckw_dev_password@postgres:5432/claude_knowledge_workflow
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-me-in-production-enterprise-jwt-secret-32b}
+      LLM_PROVIDER: ${LLM_PROVIDER:-anthropic}
+      ENABLE_PROMPT_CACHING: ${ENABLE_PROMPT_CACHING:-true}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      ALLOW_LIVE_BEDROCK: ${ALLOW_LIVE_BEDROCK:-false}
+      CORS_ORIGINS: http://localhost:3000,http://localhost:5173
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  pg_data:
