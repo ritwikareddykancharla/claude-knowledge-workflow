@@ -23,6 +23,8 @@ const LAST_WORKFLOW_KEY = 'ckw_last_workflow_id';
 export default function App() {
   const [token, setToken] = useState<string | null>(() => localStorage.getItem(TOKEN_STORAGE_KEY));
   const [user, setUser] = useState<UserOut | null>(null);
+  const [demoMode, setDemoMode] = useState<boolean>(false);
+  const [signedOutManually, setSignedOutManually] = useState<boolean>(false);
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [email, setEmail] = useState('analyst@enterprise.demo');
   const [password, setPassword] = useState('EnterpriseClaude2026!');
@@ -53,11 +55,30 @@ export default function App() {
     abortStreamRef.current?.();
     localStorage.removeItem(TOKEN_STORAGE_KEY);
     localStorage.removeItem(LAST_WORKFLOW_KEY);
+    setSignedOutManually(true);
     setToken(null);
     setUser(null);
     setActiveWorkflow(null);
     setLiveEvents([]);
   }, []);
+
+  // On static hosting (e.g., GitHub Pages) where FastAPI is unavailable, auto-login seamlessly into Live Interactive Demo Mode
+  useEffect(() => {
+    if (token || signedOutManually) return;
+    let cancelled = false;
+    (async () => {
+      const probe = await api.checkBackendOrActivateDemo();
+      if (cancelled) return;
+      if (!probe.backendLive && probe.demoSession) {
+        setDemoMode(true);
+        setToken(probe.demoSession.access_token);
+        setUser(probe.demoSession.user);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [token, signedOutManually]);
 
   const loadPacketDetail = useCallback(async (jwt: string, packetId: string) => {
     const detail = await api.getPacket(jwt, packetId);
@@ -92,6 +113,7 @@ export default function App() {
         ]);
         if (cancelled) return;
         setUser(me);
+        setDemoMode(api.isDemoMode());
         setProviderConfig(prov);
         setSelectedProvider(prov.active_provider === 'bedrock' ? 'bedrock' : 'anthropic');
         setPromptCaching(prov.prompt_caching_enabled);
@@ -101,6 +123,8 @@ export default function App() {
         const lastWfId = localStorage.getItem(LAST_WORKFLOW_KEY);
         if (lastWfId && runs.some((r) => r.id === lastWfId)) {
           await loadPersistedWorkflow(token, lastWfId);
+        } else if (api.isDemoMode() && runs.length > 0) {
+          await loadPersistedWorkflow(token, runs[0].id);
         } else if (pkts.length > 0) {
           setSelectedPacketId(pkts[0].id);
           await loadPacketDetail(token, pkts[0].id);
@@ -127,6 +151,8 @@ export default function App() {
           ? await api.login(email, password)
           : await api.register(email, password, fullName || 'Enterprise Analyst');
       localStorage.setItem(TOKEN_STORAGE_KEY, res.access_token);
+      setSignedOutManually(false);
+      setDemoMode(api.isDemoMode());
       setToken(res.access_token);
       setUser(res.user);
     } catch (err) {
@@ -316,6 +342,7 @@ export default function App() {
         providerConfig={providerConfig}
         selectedProvider={selectedProvider}
         promptCaching={promptCaching}
+        demoMode={demoMode}
         onSelectProvider={handleSelectProvider}
         onTogglePromptCaching={handleTogglePromptCaching}
         onLogout={handleLogout}

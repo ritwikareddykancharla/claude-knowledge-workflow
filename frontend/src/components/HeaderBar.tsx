@@ -5,6 +5,7 @@ interface HeaderBarProps {
   providerConfig: ProviderConfig | null;
   selectedProvider: ProviderName;
   promptCaching: boolean;
+  demoMode: boolean;
   onSelectProvider: (provider: ProviderName) => void;
   onTogglePromptCaching: (enabled: boolean) => void;
   onLogout: () => void;
@@ -15,6 +16,7 @@ export function HeaderBar({
   providerConfig,
   selectedProvider,
   promptCaching,
+  demoMode,
   onSelectProvider,
   onTogglePromptCaching,
   onLogout,
@@ -34,9 +36,21 @@ export function HeaderBar({
       <div className="header-brand">
         <div className="brand-mark">CK</div>
         <div>
-          <div className="brand-title">Claude Enterprise Knowledge &amp; Workflow Studio</div>
+          <div className="brand-title">
+            Claude Enterprise Knowledge &amp; Workflow Studio
+            {demoMode && (
+              <span className="demo-mode-badge" data-testid="demo-mode-badge">
+                Live Interactive Demo Mode — Connect local FastAPI for live API keys
+              </span>
+            )}
+          </div>
           <div className="brand-sub">
-            Model: {activeModel} | Mode: {isLive ? 'Live Cloud API' : 'Offline Deterministic Engine'}
+            Model: {activeModel} | Mode:{' '}
+            {isLive
+              ? 'Live Cloud API'
+              : demoMode
+                ? 'Browser Interactive Demo Engine (100% Verbatim Span Gate)'
+                : 'Offline Deterministic Engine'}
           </div>
         </div>
       </div>

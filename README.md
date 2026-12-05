@@ -1,8 +1,16 @@
 # Claude Enterprise Knowledge & Workflow Platform
 
+**[🚀 Live Interactive Demo](https://ritwikareddykancharla.github.io/claude-knowledge-workflow/)** · **[📐 Open Editable Excalidraw File](docs/architecture.excalidraw)** · **[🏗️ Detailed Architecture](ARCHITECTURE.md)**
+
 Production-shaped full-stack enterprise knowledge workflow application built with **FastAPI**, **Pydantic v2**, **SQLAlchemy 2.0 (PostgreSQL + SQLite fallback)**, **PyJWT**, **Anthropic Messages API**, **AWS Bedrock Runtime (`boto3` Converse)**, and **React + TypeScript (Vite)**.
 
 Designed for multi-document compliance and legal-operations packets (Internal SOPs, Vendor MSAs/DPAs, Operational Runbooks), the platform executes an autonomous 4-stage pipeline (`retrieval -> synthesis -> verification -> output`) with shared-context **prompt caching**, **429/529 circuit breaking**, **strict verbatim character-span citation verification**, and **reload-safe typed Server-Sent Events (SSE) streaming**.
+
+## System Architecture
+
+![Architecture Diagram](docs/architecture.svg)
+
+> [Open editable Excalidraw file](docs/architecture.excalidraw) · Try the **[Live Interactive Demo](https://ritwikareddykancharla.github.io/claude-knowledge-workflow/)** (auto-authenticated multi-doc SOP + Vendor MSA + Runbook packets, live 4-stage SSE pipeline stream, Anthropic/Bedrock & Prompt Caching toggles, and clickable verbatim span-highlighted citations).
 
 See [ARCHITECTURE.md](./ARCHITECTURE.md) for Mermaid system, provider-adapter, and SSE sequence diagrams.
 

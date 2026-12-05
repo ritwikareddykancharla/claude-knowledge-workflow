@@ -1,5 +1,9 @@
 # Architecture — Claude Enterprise Knowledge & Workflow Platform
 
+![Architecture Diagram](docs/architecture.svg)
+
+> [Open editable Excalidraw file](docs/architecture.excalidraw) · [Live Interactive Demo](https://ritwikareddykancharla.github.io/claude-knowledge-workflow/)
+
 This document describes the system topology, provider abstraction layer, 4-stage autonomous knowledge pipeline, verbatim span verification gate, and reload-safe Server-Sent Events (SSE) streaming architecture.
 
 ## 1. End-to-End System Architecture

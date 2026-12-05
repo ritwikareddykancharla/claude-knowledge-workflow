@@ -849,3 +849,16 @@ select {
   color: var(--text-light);
   font-size: 13px;
 }
+
+.demo-mode-badge {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  vertical-align: middle;
+}
